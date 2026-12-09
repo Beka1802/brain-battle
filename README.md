@@ -7,7 +7,9 @@
 >   [battle.flexikeys.org](https://battle.flexikeys.org).
 > - The C++ server is in [`src/`](src/), and the web pages are in [`public/`](public/).
 > - How the code works, in plain words with file and function names: [PRESENTATION.md](PRESENTATION.md).
-> - The rest of this repository is the FlexiKeys website. Brain Battle uses only this folder.
+> - Brain Battle was first built inside the FlexiKeys website repository
+>   ([azimrkhmv/flexikeysweb](https://github.com/azimrkhmv/flexikeysweb), folder `apps/brain-battle`); this
+>   repository keeps its full history. The live copy at battle.flexikeys.org is deployed from there.
 
 A live class game, like Kahoot and Wayground combined. The projector runs the match, and every
 classmate plays the same mini-game at the same time on a phone or laptop. Every player is a Cloudy with their own colours and accessories.
@@ -66,7 +68,7 @@ All 12 games stay in the code; the other 6 are under "Show 6 more games".
 
 ## Code
 
-Parts of this code were written and simplified with help from Claude (Anthropic). The team reviewed it and can explain every part.
+Parts of this code were written and simplified with help from Claude (Anthropic). The team reviewed it and can explain most parts of it.
 
 | File | What it does |
 |---|---|
