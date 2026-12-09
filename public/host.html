@@ -183,6 +183,7 @@
       <span id="status" class="muted" style="font-weight:700"></span>
       <a class="icon-btn" href="./" target="_blank" rel="noopener" title="Opens the join page in a new tab, so this game stays open here">← Join as a player</a>
       <button class="icon-btn" id="sound">🔊 Music on</button>
+      <a class="icon-btn" href="login.html">Log out</a>
     </div>
   </header>
 
@@ -289,6 +290,7 @@
 <script src="shared.js"></script>
 <script src="cloudy.js"></script>
 <script>
+if (!localStorage.getItem("bb_user")) location.href = "login.html";  // only logged-in users can host (login.html)
 $("logo").innerHTML = cloudySVG("c1-h0-e0", { size: 40 });
 let GAMELIST = [], picked = [], room = { pin: load("bb_pin"), key: load("bb_key") }, last = null;
 const TODAY = ["stars", "pipes", "ebb", "pairs", "cloudle", "calc"];  // today's match: one game per skill area

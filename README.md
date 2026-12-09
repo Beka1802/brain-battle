@@ -23,7 +23,8 @@ make                 # needs g++ with C++17
 ./battle 8080        # run from this folder, so it finds public/ and data/
 ```
 
-- Big screen: `http://<server>:8080/host.html`. Today's 6 games are already picked (↺ Today's 6 resets them), then **Create game**.
+- Big screen: `http://<server>:8080/host.html`. The first time, **Sign up** with an email and a password, then **Log in**
+  (accounts are saved in `results/users.txt`). Today's 6 games are already picked (↺ Today's 6 resets them), then **Create game**.
 - Phones and laptops: `http://<server>:8080`. Build your Cloudy, type the PIN and a nickname. The QR code on the big screen fills in the PIN.
 - **Space** on the big screen = Start / Start now / End round / Next.
 - Click a Cloudy in the lobby to remove it (rude nicknames).
@@ -75,6 +76,8 @@ running.
 | A move before the round starts | `not_playing` |
 | `id=abc` in a request | `not_in_room`, the server keeps running |
 | Host removes a player during a round | `not_now` (lobby only) |
+| Sign up with an email that already has an account | "This email already has an account." (`email_taken`) |
+| Log in with a wrong password | "Wrong email or password." (`wrong_login`) |
 
 ## Feedback and changes
 
@@ -135,7 +138,8 @@ Parts of this code were written and simplified with help from Claude (Anthropic)
 | `src/games_list.cpp` | The menu of 12 games (`std::vector<std::unique_ptr<Game>>`). |
 | `src/room.hpp/.cpp` | A match: `enum class Phase`, players, timer, points (par = 1000), Elo class rating, CSV results. |
 | `src/main.cpp` | Web routes (cpp-httplib). One `std::mutex` guards all rooms. |
-| `public/` | `host.html` (projector), `index.html` (players), `games.js` (the 12 game screens), `cloudy.js` (avatars), sound made with WebAudio. |
+| `src/auth.cpp` | Sign up and log in for the host page. Accounts go in `results/users.txt`, one line each: the email and a fingerprint (`std::hash`) of the password, never the password itself. |
+| `public/` | `host.html` (projector), `login.html` (host sign up / log in), `index.html` (players), `games.js` (the 12 game screens), `cloudy.js` (avatars), sound made with WebAudio. |
 | `data/words.txt` | 115,855 English words, 3–8 letters, from *an-array-of-english-words* (MIT). `cloudle_campus.txt` = Cloudle's secret words, one per line as `word|Category|clue` (happy campus-life words, 3–10 letters). |
 | `third_party/httplib.h` | cpp-httplib 0.18.3 (MIT). The only C++ we didn't write. |
 
