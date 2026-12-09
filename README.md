@@ -139,7 +139,7 @@ Parts of this code were written and simplified with help from Claude (Anthropic)
 | `src/room.hpp/.cpp` | A match: `enum class Phase`, players, timer, points (par = 1000), Elo class rating, CSV results. |
 | `src/main.cpp` | Web routes (cpp-httplib). One `std::mutex` guards all rooms. |
 | `src/auth.cpp` | Sign up and log in for the host page. Accounts go in `results/users.txt`, one line each: the email and a fingerprint (`std::hash`) of the password, never the password itself. |
-| `public/` | `host.html` (projector), `login.html` (host sign up / log in), `index.html` (players), `games.js` (the 12 game screens), `cloudy.js` (avatars), sound made with WebAudio. |
+| `public/` | `host.html` (projector), `login.html` (host sign up / log in), `index.html` (players), `games.js` (the 12 game screens), `theme.css` (the poster look: graph paper, dark edges, yellow), `cloudy.js` (avatars), sound made with WebAudio. |
 | `data/words.txt` | 115,855 English words, 3–8 letters, from *an-array-of-english-words* (MIT). `cloudle_campus.txt` = Cloudle's secret words, one per line as `word|Category|clue` (happy campus-life words, 3–10 letters). |
 | `third_party/httplib.h` | cpp-httplib 0.18.3 (MIT). The only C++ we didn't write. |
 
