@@ -123,6 +123,8 @@ All 12 games stay in the code; the other 6 are under "Show 6 more games".
 
 ## Code
 
+How Azim's games work: [docs/ALGORITHMS.md](docs/ALGORITHMS.md)
+
 Parts of this code were written and simplified with help from Claude (Anthropic). The team reviewed it and can explain most parts of it.
 
 | File | What it does |
